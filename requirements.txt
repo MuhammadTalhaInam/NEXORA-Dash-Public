@@ -1,0 +1,9 @@
+dash
+dash-mantine-components
+dash-ag-grid
+plotly
+pandas
+reportlab
+openpyxl
+xlrd
+gunicorn

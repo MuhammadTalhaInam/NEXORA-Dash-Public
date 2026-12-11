@@ -1,0 +1,1525 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+    --nx-bg: #EEF2F6;
+    --nx-surface: #FFFFFF;
+    --nx-surface-soft: #F8FAFC;
+    --nx-border: #CBD5E1;
+    --nx-text: #172554;
+    --nx-muted: #64748B;
+    --nx-blue: #2563EB;
+    --nx-cyan: #06B6D4;
+    --nx-green: #10B981;
+    --nx-amber: #F59E0B;
+    --nx-indigo: #4F46E5;
+    --nx-rose: #E11D48;
+    --nx-shadow: 0 4px 12px rgba(15,23,42,.055);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0 !important;
+    background: var(--nx-bg) !important;
+    color: var(--nx-text) !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+#react-entry-point,
+#_dash-app-content {
+    background: var(--nx-bg);
+    min-height: 100vh;
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    background: var(--nx-bg);
+}
+
+/* FIXED NAVIGATION SIDEBAR */
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    height: 100vh;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    padding: 25px 16px;
+    background: #0F172A !important;
+    border-right: 1px solid #263449;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 0 22px rgba(15,23,42,.10);
+    z-index: 100;
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 8px 34px;
+}
+
+.brand-symbol {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#2563EB,#06B6D4);
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 800;
+    box-shadow: 0 5px 16px rgba(37,99,235,.3);
+}
+
+.brand-name {
+    color: #F8FAFC;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.brand-caption {
+    color: #94A3B8;
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 3px;
+}
+
+.nav-section-label {
+    color: #94A3B8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 0 12px 12px;
+}
+
+.nav-item {
+    color: #CBD5E1;
+    padding: 13px 14px;
+    margin: 3px 0;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+.nav-item:hover {
+    color: #FFFFFF;
+    background: rgba(148,163,184,.12);
+}
+
+.nav-item.active {
+    color: #FFFFFF;
+    background: linear-gradient(100deg,#2563EB,#1D4ED8);
+    border: 1px solid rgba(96,165,250,.4);
+    box-shadow: 0 5px 16px rgba(37,99,235,.25);
+}
+
+.sidebar-spacer {
+    flex: 1;
+    min-height: 30px;
+}
+
+.profile-card {
+    background: #1E293B !important;
+    border: 1px solid #334155 !important;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.profile-caption {
+    color: #CBD5E1;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.profile-name {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.connection-status {
+    color: #34D399;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+/* MAIN CANVAS */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 28px 32px 22px;
+    background: var(--nx-bg);
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 21px;
+}
+
+.eyebrow {
+    color: var(--nx-blue);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.page-title {
+    color: var(--nx-text);
+    font-family: 'Plus Jakarta Sans',sans-serif;
+    font-size: 28px;
+    margin: 7px 0 5px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.page-description {
+    color: var(--nx-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.header-right { text-align: right; }
+
+.demo-badge {
+    display: inline-block;
+    color: #92400E;
+    background: #FEF3C7;
+    border: 1px solid #FCD34D;
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.demo-note {
+    color: var(--nx-muted);
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+/* CARDS AND FILTERS */
+.filter-panel,
+.metric-card,
+.chart-panel {
+    background: #FFFFFF !important;
+    border: 1px solid var(--nx-border) !important;
+    border-radius: 13px !important;
+    box-shadow: var(--nx-shadow);
+}
+
+.filter-panel {
+    padding: 16px 19px;
+    margin-bottom: 17px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+    align-items: end;
+}
+
+.filter-label {
+    display: block;
+    color: #475569;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.nexora-dropdown .Select-control,
+.nexora-dropdown .Select-menu-outer {
+    background: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+    color: #172554 !important;
+    border-radius: 8px !important;
+}
+
+.nexora-dropdown .Select-value-label,
+.nexora-dropdown .Select-placeholder {
+    color: #334155 !important;
+}
+
+.nexora-dropdown .Select-input input,
+.Select-input input {
+    color: #172554 !important;
+}
+
+.Select-menu-outer {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 9px !important;
+    z-index: 3000 !important;
+    box-shadow: 0 8px 22px rgba(15,23,42,.12);
+}
+
+.Select-option {
+    background: #FFFFFF !important;
+    color: #334155 !important;
+}
+
+.Select-option.is-focused,
+.Select-option.is-selected {
+    background: #DBEAFE !important;
+    color: #1D4ED8 !important;
+}
+
+/* KPI CARDS */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 14px;
+    margin-bottom: 19px;
+}
+
+.metric-card {
+    min-height: 128px;
+    padding: 17px 18px !important;
+    border-top: 3px solid var(--nx-blue) !important;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(15,23,42,.10);
+}
+
+.metric-label {
+    color: #475569;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+.metric-value {
+    color: #172554;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    margin-top: 10px;
+}
+
+.metric-subtitle {
+    color: #64748B;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+/* ANALYTICS */
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.chart-panel {
+    padding: 18px 19px 10px !important;
+    min-width: 0;
+}
+
+.chart-title {
+    color: #172554;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.chart-subtitle {
+    color: #64748B;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.dashboard-chart { height: 290px; }
+.activity-panel { margin-top: 16px; }
+.activity-chart { height: 270px; }
+
+.record-summary {
+    color: #475569;
+    font-size: 11px;
+    margin: 4px 0 12px;
+}
+
+.footer-note {
+    color: #64748B;
+    text-align: center;
+    font-size: 10px;
+    padding: 20px 0 5px;
+}
+
+/* INTERN EXPLORER */
+#nexora-main-tabs {
+    background: var(--nx-bg) !important;
+}
+
+#nexora-main-tabs .tab-container {
+    background: #FFFFFF;
+    border-bottom: 1px solid #CBD5E1;
+}
+
+#nexora-main-tabs .tab {
+    background: #FFFFFF !important;
+    color: #475569 !important;
+    border: none !important;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 15px 21px !important;
+}
+
+#nexora-main-tabs .tab--selected {
+    color: #2563EB !important;
+    border-bottom: 3px solid #2563EB !important;
+}
+
+#nexora-main-tabs .tab-content {
+    background: var(--nx-bg);
+}
+
+.intern-label {
+    display: block;
+    color: #334155 !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.intern-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px !important;
+}
+
+.intern-form-grid input,
+#intern-search {
+    width: 100%;
+    min-height: 42px;
+    background: #FFFFFF !important;
+    color: #172554 !important;
+    border: 1px solid #94A3B8 !important;
+    border-radius: 8px !important;
+    padding: 10px 12px !important;
+    font-family: 'DM Sans',sans-serif;
+}
+
+.intern-form-grid input:focus,
+#intern-search:focus {
+    outline: none;
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.13);
+}
+
+#intern-track-filter .Select-control,
+#intern-status-filter .Select-control,
+#ie-mode .Select-control,
+#ie-status .Select-control,
+#ie-category .Select-control,
+#ie-active .Select-control {
+    min-height: 42px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #94A3B8 !important;
+    border-radius: 8px !important;
+}
+
+#intern-track-filter .Select-value-label,
+#intern-status-filter .Select-value-label,
+#ie-mode .Select-value-label,
+#ie-status .Select-value-label,
+#ie-category .Select-value-label,
+#ie-active .Select-value-label {
+    color: #334155 !important;
+    line-height: 40px !important;
+}
+
+.intern-primary-button,
+.intern-danger-button {
+    border-radius: 8px !important;
+    padding: 11px 20px !important;
+    min-height: 42px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.intern-primary-button {
+    color: #FFFFFF !important;
+    background: linear-gradient(110deg,#2563EB,#3B82F6) !important;
+    border: 1px solid #1D4ED8 !important;
+    box-shadow: 0 4px 10px rgba(37,99,235,.17);
+}
+
+.intern-danger-button {
+    color: #BE123C !important;
+    background: #FFF1F2 !important;
+    border: 1px solid #FDA4AF !important;
+}
+
+.intern-primary-button:hover,
+.intern-danger-button:hover {
+    transform: translateY(-2px);
+}
+
+/* INTERN TABLE */
+#intern-table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#intern-table .dash-cell {
+    font-family: 'DM Sans',sans-serif !important;
+}
+
+#intern-table .dash-spreadsheet-inner tr:hover td {
+    background-color: #EFF6FF !important;
+}
+
+/* RESPONSIVE */
+@media (max-width:1150px) {
+    .kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .main-content { padding: 23px 20px; }
+}
+
+@media (max-width:850px) {
+    .intern-form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width:800px) {
+    .sidebar {
+        width: 72px;
+        min-width: 72px;
+        padding: 18px 8px;
+    }
+    .brand-area { justify-content: center; padding: 0 0 22px; }
+    .brand-area > div:last-child,
+    .nav-section-label,
+    .nav-item,
+    .profile-card { display: none; }
+    .main-content { padding: 20px 13px; }
+    .page-header { align-items: flex-start; flex-direction: column; }
+    .header-right { text-align: left; }
+    .filter-grid, .chart-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width:550px) {
+    .intern-form-grid { grid-template-columns: 1fr; }
+}
+
+
+
+/* ==========================================================
+   NEXORA PHASE 2 — KPI BADGES & ANALYTICS POLISH
+   ========================================================== */
+
+.metric-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 30px;
+}
+
+.metric-icon-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.metric-card .metric-value {
+    line-height: 1.15;
+    margin-top: 12px;
+}
+
+.metric-card .metric-subtitle {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+}
+
+.chart-panel .js-plotly-plot {
+    width: 100%;
+}
+
+@media (max-width: 1150px) {
+    .metric-card .metric-subtitle {
+        white-space: normal;
+    }
+}
+
+
+
+
+/* NEXORA PHASE 3 INTELLIGENCE STYLES */
+
+.phase3-wrapper {
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+.phase3-header {
+    margin-bottom: 20px;
+}
+
+.phase3-eyebrow {
+    color: #2563EB;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.phase3-heading {
+    color: #172554;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+}
+
+.phase3-description {
+    color: #64748B;
+    font-size: 13px;
+    margin: 0;
+}
+
+.phase3-two-column {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 18px;
+}
+
+.phase3-panel {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 15px;
+    padding: 21px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.045);
+    min-width: 0;
+}
+
+.phase3-section-gap {
+    margin-top: 18px;
+}
+
+.phase3-card-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #172554;
+    margin-bottom: 5px;
+}
+
+.phase3-card-subtitle {
+    color: #64748B;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.phase3-data-note {
+    color: #64748B;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.phase3-empty {
+    padding: 26px 18px;
+    background: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    border-radius: 10px;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.phase3-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.phase3-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    color: #334155;
+    min-width: 460px;
+}
+
+.phase3-table th {
+    text-align: left;
+    padding: 11px 9px;
+    background: #F1F5F9;
+    color: #475569;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    white-space: nowrap;
+}
+
+.phase3-table td {
+    padding: 12px 9px;
+    border-bottom: 1px solid #E8EDF3;
+    vertical-align: middle;
+}
+
+.phase3-table tbody tr:hover {
+    background: #F8FAFC;
+}
+
+.phase3-person-name {
+    color: #172554;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.phase3-muted {
+    color: #94A3B8;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.phase3-progress-cell {
+    min-width: 75px;
+}
+
+.phase3-progress-value {
+    color: #334155;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.phase3-progress-track {
+    height: 6px;
+    background: #E2E8F0;
+    border-radius: 20px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.phase3-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563EB, #06B6D4);
+    border-radius: 20px;
+}
+
+.phase3-status {
+    display: inline-block;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border-radius: 20px;
+    padding: 5px 8px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.phase3-rank {
+    color: #2563EB;
+    font-weight: 800;
+}
+
+.phase3-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.phase3-category-card {
+    padding: 17px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.phase3-category-name {
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    min-height: 30px;
+}
+
+.phase3-category-count {
+    color: #172554;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 5px 0;
+}
+
+.phase3-category-card .phase3-progress-track {
+    margin-top: 12px;
+}
+
+.phase3-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 13px;
+}
+
+.phase3-insight-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #2563EB;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.phase3-insight-label {
+    color: #64748B;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .6px;
+}
+
+.phase3-insight-value {
+    color: #172554;
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 10px 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.phase3-insight-description {
+    color: #94A3B8;
+    font-size: 10px;
+}
+
+.accent-blue { border-left-color: #2563EB; }
+.accent-green { border-left-color: #10B981; }
+.accent-cyan { border-left-color: #06B6D4; }
+.accent-amber { border-left-color: #F59E0B; }
+.accent-purple { border-left-color: #8B5CF6; }
+
+@media (max-width: 950px) {
+    .phase3-two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .phase3-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .phase3-panel {
+        padding: 14px;
+    }
+
+    .phase3-heading {
+        font-size: 21px;
+    }
+
+    .phase3-category-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+
+/* NEXORA PHASE 3 FILTER REPAIR POLISH */
+
+/* Give the new intelligence section a clean separation */
+.phase3-wrapper {
+    border-top: 0 !important;
+    padding-top: 14px;
+    overflow: visible;
+}
+
+.phase3-header {
+    padding-top: 5px;
+    margin-top: 0;
+}
+
+.phase3-panel {
+    overflow: visible;
+}
+
+/* Improve weekly chart label breathing room */
+.activity-panel {
+    padding-bottom: 20px;
+}
+
+.activity-panel .activity-chart {
+    min-height: 330px;
+    padding-bottom: 8px;
+}
+
+
+
+/* ==========================================================
+   NEXORA PHASE 5.1 — SHARED SIDEBAR LAYOUT
+   ========================================================== */
+
+.app-shell {
+    display: flex;
+    align-items: stretch;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.sidebar {
+    flex: 0 0 255px;
+    align-self: flex-start;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    z-index: 20;
+}
+
+.main-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: calc(100% - 255px);
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+#nexora-main-tabs {
+    width: 100%;
+    min-width: 0;
+}
+
+#nexora-main-tabs .tab-content {
+    min-width: 0;
+    padding-top: 22px;
+    box-sizing: border-box;
+}
+
+.overview-page-content,
+.intern-explorer-page {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.intern-explorer-page {
+    padding: 0;
+    background: transparent;
+    min-height: 80vh;
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        flex-basis: 72px;
+        width: 72px;
+        min-width: 72px;
+    }
+
+    .main-content {
+        width: calc(100% - 72px);
+        padding: 18px 12px;
+    }
+}
+
+
+
+/* NEXORA_PHASE52C_TASK_CSS */
+
+.phase52c-wrapper {
+    margin-top: 34px;
+    padding-top: 10px;
+}
+
+.phase52c-header {
+    margin-bottom: 20px;
+}
+
+.phase52c-eyebrow {
+    color: #2563EB;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    margin-bottom: 7px;
+}
+
+.phase52c-heading {
+    color: #172554;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.phase52c-description {
+    color: #64748B;
+    font-size: 13px;
+    margin: 0;
+}
+
+.phase52c-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.phase52c-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 13px;
+    padding: 19px;
+    min-height: 125px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.045);
+    border-top: 3px solid #2563EB;
+}
+
+.phase52c-kpi-card.task-blue { border-top-color: #2563EB; }
+.phase52c-kpi-card.task-green { border-top-color: #10B981; }
+.phase52c-kpi-card.task-cyan { border-top-color: #06B6D4; }
+.phase52c-kpi-card.task-amber { border-top-color: #F59E0B; }
+
+.phase52c-kpi-label {
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.phase52c-kpi-value {
+    color: #172554;
+    font-size: 29px;
+    font-weight: 800;
+    margin-top: 10px;
+    line-height: 1.1;
+}
+
+.phase52c-kpi-subtitle {
+    color: #94A3B8;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.phase52c-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 18px;
+}
+
+.phase52c-panel {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 13px;
+    padding: 17px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.045);
+    min-width: 0;
+}
+
+.phase52c-card-title {
+    color: #172554;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.phase52c-card-subtitle {
+    color: #94A3B8;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.phase52c-track-panel {
+    margin-bottom: 14px;
+}
+
+.phase52c-note {
+    color: #64748B;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+@media (max-width: 1050px) {
+    .phase52c-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .phase52c-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .phase52c-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .phase52c-kpi-card {
+        padding: 13px;
+    }
+
+    .phase52c-kpi-value {
+        font-size: 23px;
+    }
+
+    .phase52c-heading {
+        font-size: 21px;
+    }
+}
+
+
+
+
+/* ==========================================================
+   NEXORA PHASE 5.2D — ACTIVE INTERN RISK INTELLIGENCE
+   ========================================================== */
+
+.phase52d-wrapper {
+    margin-top: 34px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.phase52d-header {
+    margin-bottom: 2px;
+}
+
+.phase52d-eyebrow {
+    color: #2563EB;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 8px;
+}
+
+.phase52d-heading {
+    color: #172554;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 7px 0;
+}
+
+.phase52d-description {
+    color: #64748B;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.phase52d-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.phase52d-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 13px;
+    padding: 19px 18px;
+    min-height: 116px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.045);
+}
+
+.phase52d-kpi-label {
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.phase52d-kpi-value {
+    color: #172554;
+    font-size: 29px;
+    line-height: 1.25;
+    font-weight: 800;
+    margin-top: 9px;
+}
+
+.phase52d-kpi-subtitle {
+    color: #94A3B8;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.phase52d-panel {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.045);
+}
+
+.phase52d-card-title {
+    color: #172554;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.phase52d-card-subtitle {
+    color: #94A3B8;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.phase52d-table-panel {
+    min-width: 0;
+}
+
+.phase52d-table-summary {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.phase52d-note {
+    color: #64748B;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 1000px) {
+    .phase52d-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .phase52d-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .phase52d-heading {
+        font-size: 21px;
+    }
+
+    .phase52d-panel {
+        padding: 13px;
+    }
+}
+
+
+
+
+/* ==========================================================
+   NEXORA PHASE 5.3 — COORDINATOR DECISION INTELLIGENCE
+   ========================================================== */
+
+.phase53-wrapper {
+    margin-top: 36px;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.phase53-header {
+    margin-bottom: 2px;
+}
+
+.phase53-eyebrow {
+    color: #2563EB;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 8px;
+}
+
+.phase53-heading {
+    color: #172554;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 7px 0;
+}
+
+.phase53-description {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.phase53-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.phase53-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 13px;
+    padding: 19px 18px;
+    min-height: 112px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.045);
+}
+
+.phase53-kpi-label {
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.phase53-kpi-value {
+    color: #172554;
+    font-size: 29px;
+    font-weight: 800;
+    margin-top: 9px;
+}
+
+.phase53-kpi-subtitle {
+    color: #94A3B8;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.phase53-panel {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.045);
+}
+
+.phase53-card-title {
+    color: #172554;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.phase53-card-subtitle {
+    color: #94A3B8;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.phase53-action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.phase53-action-card {
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 16px;
+    background: #FFFFFF;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.phase53-action-card:hover {
+    box-shadow: 0 7px 18px rgba(15, 23, 42, 0.07);
+    transform: translateY(-2px);
+}
+
+.phase53-priority {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    margin-bottom: 11px;
+}
+
+.phase53-priority.high {
+    color: #B91C1C;
+    background: #FEE2E2;
+}
+
+.phase53-priority.medium {
+    color: #92400E;
+    background: #FEF3C7;
+}
+
+.phase53-action-title {
+    color: #172554;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.phase53-action-description {
+    color: #64748B;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.phase53-action-recommendation {
+    color: #1D4ED8;
+    background: #EFF6FF;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 12px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.phase53-track-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.phase53-track-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    padding: 15px;
+}
+
+.phase53-track-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.phase53-track-name {
+    color: #172554;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.phase53-track-status {
+    font-size: 9px;
+    font-weight: 800;
+    border-radius: 20px;
+    padding: 5px 8px;
+}
+
+.phase53-track-status.attention {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.phase53-track-status.normal {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.phase53-track-metrics {
+    color: #475569;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.phase53-track-detail {
+    color: #64748B;
+    font-size: 10px;
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+.phase53-next-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.phase53-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #F8FAFC;
+}
+
+.phase53-step-number {
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF;
+    background: #2563EB;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.phase53-step-text {
+    color: #334155;
+    font-size: 12px;
+    line-height: 1.7;
+    padding-top: 3px;
+}
+
+.phase53-empty {
+    padding: 18px;
+    border: 1px dashed #CBD5E1;
+    border-radius: 10px;
+    color: #64748B;
+    background: #F8FAFC;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.phase53-note {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 13px 15px;
+    color: #64748B;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 1000px) {
+    .phase53-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .phase53-action-grid,
+    .phase53-track-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .phase53-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .phase53-heading {
+        font-size: 21px;
+    }
+
+    .phase53-panel {
+        padding: 13px;
+    }
+}
+

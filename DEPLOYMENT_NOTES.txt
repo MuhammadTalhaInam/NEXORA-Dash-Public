@@ -1,0 +1,15 @@
+NEXORA — PUBLIC DEMO DEPLOYMENT
+
+Framework: Plotly Dash
+Hosting target: Render
+Start command:
+gunicorn app:server --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120
+
+This package contains a separate copy of the NEXORA SQLite database.
+It includes demo records. Do not enter confidential or personal information.
+
+Anyone with the public URL can access and modify the shared demo Workspace.
+Changes affect this deployment copy, not the original Colab or Google Drive project.
+
+Render free services use ephemeral filesystem storage.
+SQLite changes may not survive restarts or redeployments.
