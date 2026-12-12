@@ -1,7 +1,6 @@
 
 from pathlib import Path
 import sqlite3
-import os
 import pandas as pd
 import plotly.express as px
 
@@ -21,7 +20,16 @@ import sys as _task_sys
 _task_candidate_dir = str(ROOT / "phase59_candidates")
 if _task_candidate_dir not in _task_sys.path:
     _task_sys.path.insert(0, _task_candidate_dir)
+
 from modules import task_management as task_backend
+
+# PHASE 5.10 — isolated data import candidate
+import sys as _phase510_sys
+_phase510_dir = str(ROOT / "phase510_candidates")
+if _phase510_dir not in _phase510_sys.path:
+    _phase510_sys.path.insert(0, _phase510_dir)
+import data_import as import_backend
+
 
 COLORS = {
     "background": "#F5F7FC",
@@ -152,8 +160,6 @@ app = Dash(
     suppress_callback_exceptions=True
 )
 
-server = app.server
-
 sidebar = html.Div(
     [
         html.Div(
@@ -202,6 +208,14 @@ sidebar = html.Div(
         html.Div(
             "▤   Reports & Exports",
             id="sidebar-nav-reports",
+            className="nav-item",
+            n_clicks=0,
+            role="button",
+            tabIndex=0
+        ),
+        html.Div(
+            "⇧   Data Import",
+            id="sidebar-nav-import",
             className="nav-item",
             n_clicks=0,
             role="button",
@@ -1982,6 +1996,230 @@ task_tab_content = html.Div(
 )
 
 
+
+# ============================================================
+# PHASE 5.10 — DATA IMPORT & ONBOARDING
+# ============================================================
+
+import_tab_content = html.Div(
+    [
+        html.Div(
+            [
+                html.H2(
+                    "Data Import & Onboarding",
+                    style={"color": COLORS["text"], "marginBottom": "6px"}
+                ),
+                html.P(
+                    "Import intern and task records safely into your Workspace.",
+                    style={"color": COLORS["muted"], "marginTop": "0"}
+                )
+            ],
+            style={"marginBottom": "22px"}
+        ),
+
+        html.Div(
+            [
+                html.Div(
+                    [
+                        html.Label(
+                            "1. Select dataset",
+                            style={"fontWeight": "600", "color": COLORS["text"]}
+                        ),
+                        dcc.Dropdown(
+                            id="import-dataset",
+                            options=[
+                                {"label": "Interns", "value": "interns"},
+                                {"label": "Tasks", "value": "tasks"}
+                            ],
+                            value="interns",
+                            clearable=False,
+                            style={"marginTop": "8px"}
+                        )
+                    ],
+                    style={"flex": "1", "minWidth": "220px"}
+                ),
+
+                html.Div(
+                    [
+                        html.Label(
+                            "2. Upload CSV or Excel",
+                            style={"fontWeight": "600", "color": COLORS["text"]}
+                        ),
+                        dcc.Upload(
+                            id="import-upload",
+                            children=html.Div([
+                                html.Span("Drag and drop or "),
+                                html.A("browse files", style={"color": COLORS["blue"]}),
+                                html.Div(
+                                    "Supported formats: CSV, XLSX, XLS",
+                                    style={
+                                        "fontSize": "12px",
+                                        "color": COLORS["muted"],
+                                        "marginTop": "6px"
+                                    }
+                                )
+                            ]),
+                            accept=".csv,.xlsx,.xls",
+                            multiple=False,
+                            style={
+                                "marginTop": "8px",
+                                "padding": "22px",
+                                "border": "2px dashed #CBD5E1",
+                                "borderRadius": "12px",
+                                "background": "#F8FAFC",
+                                "textAlign": "center",
+                                "cursor": "pointer"
+                            }
+                        )
+                    ],
+                    style={"flex": "2", "minWidth": "260px"}
+                )
+            ],
+            style={
+                "display": "flex",
+                "gap": "18px",
+                "flexWrap": "wrap",
+                "background": "#FFFFFF",
+                "padding": "22px",
+                "border": "1px solid #E2E8F0",
+                "borderRadius": "14px",
+                "marginBottom": "18px"
+            }
+        ),
+
+        html.Div(
+            [
+                html.Button(
+                    "Preview & Validate",
+                    id="import-preview-button",
+                    n_clicks=0,
+                    style={
+                        "background": COLORS["blue"],
+                        "color": "#FFFFFF",
+                        "border": "none",
+                        "borderRadius": "9px",
+                        "padding": "11px 20px",
+                        "fontWeight": "600",
+                        "cursor": "pointer"
+                    }
+                ),
+                html.Span(
+                    id="import-file-name",
+                    style={"marginLeft": "14px", "color": COLORS["muted"]}
+                )
+            ],
+            style={"marginBottom": "20px"}
+        ),
+
+        dcc.Store(id="import-preview-store"),
+
+        html.Div(
+            id="import-preview-summary",
+            style={"marginBottom": "16px"}
+        ),
+
+        html.Div(
+            [
+                html.H3("Data Preview", style={"color": COLORS["text"]}),
+                dash_table.DataTable(
+                    id="import-preview-table",
+                    data=[],
+                    columns=[],
+                    page_size=8,
+                    sort_action="native",
+                    style_table={"overflowX": "auto"},
+                    style_cell={
+                        "fontFamily": "Inter, Arial",
+                        "fontSize": "12px",
+                        "padding": "9px",
+                        "textAlign": "left",
+                        "minWidth": "110px",
+                        "maxWidth": "220px",
+                        "whiteSpace": "normal"
+                    },
+                    style_header={
+                        "backgroundColor": "#F1F5F9",
+                        "fontWeight": "600"
+                    }
+                )
+            ],
+            style={
+                "background": "#FFFFFF",
+                "padding": "18px",
+                "border": "1px solid #E2E8F0",
+                "borderRadius": "14px",
+                "marginBottom": "18px"
+            }
+        ),
+
+        html.Div(
+            [
+                html.H3("Validation Errors & Duplicates",
+                        style={"color": COLORS["text"]}),
+                dash_table.DataTable(
+                    id="import-error-table",
+                    data=[],
+                    columns=[],
+                    page_size=8,
+                    style_table={"overflowX": "auto"},
+                    style_cell={
+                        "fontFamily": "Inter, Arial",
+                        "fontSize": "12px",
+                        "padding": "9px",
+                        "textAlign": "left",
+                        "whiteSpace": "normal"
+                    },
+                    style_data_conditional=[
+                        {
+                            "if": {"column_id": "message"},
+                            "color": "#B91C1C"
+                        }
+                    ]
+                )
+            ],
+            style={
+                "background": "#FFFFFF",
+                "padding": "18px",
+                "border": "1px solid #E2E8F0",
+                "borderRadius": "14px",
+                "marginBottom": "18px"
+            }
+        ),
+
+        html.Div(
+            [
+                html.Button(
+                    "Import Validated Records to Workspace",
+                    id="import-commit-button",
+                    n_clicks=0,
+                    disabled=True,
+                    style={
+                        "background": "#0F9D78",
+                        "color": "#FFFFFF",
+                        "border": "none",
+                        "borderRadius": "9px",
+                        "padding": "12px 20px",
+                        "fontWeight": "600",
+                        "cursor": "pointer"
+                    }
+                ),
+                html.Div(
+                    id="import-result",
+                    style={"marginTop": "14px", "fontWeight": "600"}
+                )
+            ],
+            style={
+                "background": "#FFFFFF",
+                "padding": "20px",
+                "border": "1px solid #E2E8F0",
+                "borderRadius": "14px"
+            }
+        )
+    ],
+    style={"padding": "24px", "background": "#F5F7FC"}
+)
+
+
 # One persistent sidebar shared by both pages.
 app.layout = dmc.MantineProvider(
     html.Div(
@@ -2017,6 +2255,11 @@ app.layout = dmc.MantineProvider(
                                 label="Reports & Exports",
                                 value="reports",
                                 children=reports_tab_content
+                            ),
+                            dcc.Tab(
+                                label="Data Import",
+                                value="import",
+                                children=import_tab_content
                             )
                         ]
                     )
@@ -6593,10 +6836,12 @@ def process_task_action(
     Output("sidebar-nav-certificates", "style"),
     Output("sidebar-nav-reports", "className"),
     Output("sidebar-nav-reports", "style"),
+    Output("sidebar-nav-import", "className"),
+    Output("sidebar-nav-import", "style"),
     Input("nexora-main-tabs", "value")
 )
 def sync_sidebar_active_state(active_tab):
-    keys = ("overview", "interns", "tasks", "certificates", "reports")
+    keys = ("overview", "interns", "tasks", "certificates", "reports", "import")
 
     active_style = {
         "background": "linear-gradient(135deg, #2563EB, #06B6D4)",
@@ -6630,6 +6875,7 @@ def sync_sidebar_active_state(active_tab):
     Input("sidebar-nav-tasks", "n_clicks"),
     Input("sidebar-nav-certificates", "n_clicks"),
     Input("sidebar-nav-reports", "n_clicks"),
+    Input("sidebar-nav-import", "n_clicks"),
     prevent_initial_call=True
 )
 def navigate_from_sidebar(*_clicks):
@@ -6638,12 +6884,161 @@ def navigate_from_sidebar(*_clicks):
         "sidebar-nav-interns": "interns",
         "sidebar-nav-tasks": "tasks",
         "sidebar-nav-certificates": "certificates",
-        "sidebar-nav-reports": "reports"
+        "sidebar-nav-reports": "reports",
+        "sidebar-nav-import": "import"
     }
 
     selected = tab_by_sidebar_id.get(ctx.triggered_id)
     return selected if selected else no_update
 
 
+
+# ============================================================
+# PHASE 5.10 — DATA IMPORT CALLBACKS
+# ============================================================
+
+@app.callback(
+    Output("import-preview-store", "data"),
+    Output("import-preview-summary", "children"),
+    Output("import-preview-table", "data"),
+    Output("import-preview-table", "columns"),
+    Output("import-error-table", "data"),
+    Output("import-error-table", "columns"),
+    Output("import-commit-button", "disabled"),
+    Output("import-file-name", "children"),
+    Input("import-preview-button", "n_clicks"),
+    State("import-upload", "contents"),
+    State("import-upload", "filename"),
+    State("import-dataset", "value"),
+    prevent_initial_call=True
+)
+def phase510_preview_import(n_clicks, contents, filename, dataset):
+    if not contents or not filename:
+        return (
+            None,
+            html.Div("Please upload a CSV or Excel file first.",
+                     style={"color": "#B91C1C"}),
+            [], [], [], [], True, "No file selected"
+        )
+
+    try:
+        frame = import_backend.read_upload(contents, filename)
+        result = import_backend.validate_frame(frame, dataset, DB_PATH)
+
+        preview_rows = []
+        for item in result["records"][:100]:
+            row = dict(item["data"])
+            row["_row_status"] = "Valid" if not item["errors"] else "Invalid"
+            preview_rows.append(row)
+
+        preview_columns = (
+            [{"name": c.replace("_", " ").title(), "id": c}
+             for c in preview_rows[0].keys()]
+            if preview_rows else []
+        )
+
+        error_rows = result["errors"]
+        error_columns = [
+            {"name": "File Row", "id": "row"},
+            {"name": "Validation Message", "id": "message"}
+        ]
+
+        summary = html.Div(
+            [
+                html.H3("Validation Summary",
+                        style={"color": COLORS["text"]}),
+                html.Div(
+                    [
+                        html.Div(
+                            [html.Div("Total Rows"), html.H2(str(len(result["records"])))],
+                            style={"padding": "14px", "background": "#F1F5F9",
+                                   "borderRadius": "10px", "flex": "1"}
+                        ),
+                        html.Div(
+                            [html.Div("Valid Rows"), html.H2(str(result["valid_count"]),
+                                                              style={"color": "#0F9D78"})],
+                            style={"padding": "14px", "background": "#ECFDF5",
+                                   "borderRadius": "10px", "flex": "1"}
+                        ),
+                        html.Div(
+                            [html.Div("Invalid Rows"), html.H2(str(result["invalid_count"]),
+                                                                style={"color": "#DC2626"})],
+                            style={"padding": "14px", "background": "#FEF2F2",
+                                   "borderRadius": "10px", "flex": "1"}
+                        ),
+                        html.Div(
+                            [html.Div("Duplicates"), html.H2(str(result["duplicate_count"]))],
+                            style={"padding": "14px", "background": "#FFF7ED",
+                                   "borderRadius": "10px", "flex": "1"}
+                        )
+                    ],
+                    style={"display": "flex", "gap": "12px", "flexWrap": "wrap"}
+                ),
+                html.P(
+                    "Import is enabled only when every row passes validation.",
+                    style={"color": COLORS["muted"], "fontSize": "13px"}
+                )
+            ]
+        )
+
+        store_data = {
+            "dataset": dataset,
+            "filename": filename,
+            "validation": result
+        }
+
+        enabled = result["valid_count"] > 0 and result["invalid_count"] == 0
+
+        return (
+            store_data, summary, preview_rows, preview_columns,
+            error_rows, error_columns, not enabled, filename
+        )
+
+    except Exception as exc:
+        return (
+            None,
+            html.Div(
+                f"Could not process file: {str(exc)}",
+                style={"color": "#B91C1C"}
+            ),
+            [], [], [], [], True, filename
+        )
+
+
+@app.callback(
+    Output("import-result", "children"),
+    Input("import-commit-button", "n_clicks"),
+    State("import-preview-store", "data"),
+    prevent_initial_call=True
+)
+def phase510_commit_import(n_clicks, preview_data):
+    if not preview_data:
+        return html.Div("Please preview and validate a file first.",
+                        style={"color": "#B91C1C"})
+
+    try:
+        result = import_backend.commit_import(
+            preview_data["validation"],
+            preview_data["dataset"],
+            DB_PATH
+        )
+
+        return html.Div(
+            f"Successfully imported {result['imported']} "
+            f"{result['dataset']} records into Workspace. "
+            "Refresh the relevant dashboard tab to view updated data.",
+            style={"color": "#0F9D78"}
+        )
+
+    except Exception as exc:
+        return html.Div(
+            f"Import failed safely: {str(exc)}",
+            style={"color": "#B91C1C"}
+        )
+
+
+
+server = app.server
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "8050")), debug=False)
+    app.run(host="0.0.0.0", port=8050, debug=False)
