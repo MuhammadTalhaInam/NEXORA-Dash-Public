@@ -1,0 +1,21 @@
+﻿intern_id,task_name,week_number,assigned_date,due_date,task_status
+INT-TEST-001,Week 1 - Technical Research 1,1,2026-12-08,2026-12-15,Not Started
+INT-TEST-001,Week 2 - Project Assignment 1,2,2026-12-11,2026-12-18,Not Started
+INT-TEST-002,Week 1 - Technical Research 2,1,2026-12-08,2026-12-15,In Progress
+INT-TEST-002,Week 2 - Project Assignment 2,2,2026-12-11,2026-12-18,Not Started
+INT-TEST-003,Week 1 - Technical Research 3,1,2026-12-08,2026-12-15,Not Started
+INT-TEST-003,Week 2 - Project Assignment 3,2,2026-12-11,2026-12-18,Not Started
+INT-TEST-004,Week 1 - Technical Research 4,1,2026-12-08,2026-12-15,In Progress
+INT-TEST-004,Week 2 - Project Assignment 4,2,2026-12-11,2026-12-18,Not Started
+INT-TEST-005,Week 1 - Technical Research 5,1,2026-12-08,2026-12-15,Not Started
+INT-TEST-005,Week 2 - Project Assignment 5,2,2026-12-11,2026-12-18,Not Started
+INT-TEST-006,Week 1 - Technical Research 6,1,2026-12-08,2026-12-15,In Progress
+INT-TEST-006,Week 2 - Project Assignment 6,2,2026-12-11,2026-12-18,Not Started
+INT-TEST-007,Week 1 - Technical Research 7,1,2026-12-08,2026-12-15,Not Started
+INT-TEST-007,Week 2 - Project Assignment 7,2,2026-12-11,2026-12-18,Not Started
+INT-TEST-008,Week 1 - Technical Research 8,1,2026-12-08,2026-12-15,In Progress
+INT-TEST-008,Week 2 - Project Assignment 8,2,2026-12-11,2026-12-18,Not Started
+INT-TEST-009,Week 1 - Technical Research 9,1,2026-12-08,2026-12-15,Not Started
+INT-TEST-009,Week 2 - Project Assignment 9,2,2026-12-11,2026-12-18,Not Started
+INT-TEST-010,Week 1 - Technical Research 10,1,2026-12-08,2026-12-15,In Progress
+INT-TEST-010,Week 2 - Project Assignment 10,2,2026-12-11,2026-12-18,Not Started

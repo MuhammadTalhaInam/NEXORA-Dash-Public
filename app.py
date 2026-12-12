@@ -3639,7 +3639,7 @@ def update_active_intern_risk(selected_track, selected_status, source):
     # B. Initialize intern risk metrics
     # --------------------------------------------
 
-    interns["intern_id"] = interns["intern_id"].astype(str)
+    interns = interns.assign(intern_id=interns["intern_id"].astype(str))
 
     joining = pd.to_datetime(
         interns.get("joining_date", pd.Series(index=interns.index)),
@@ -3846,9 +3846,10 @@ def update_active_intern_risk(selected_track, selected_status, source):
 
         return " | ".join(reasons)
 
-    interns["risk_reasons"] = interns.apply(
-        build_reasons,
-        axis=1
+    interns["risk_reasons"] = pd.Series(
+        [build_reasons(row) for _, row in interns.iterrows()],
+        index=interns.index,
+        dtype="object"
     )
 
     # --------------------------------------------
@@ -4112,11 +4113,11 @@ def update_coordinator_decisions(selected_track, selected_status, source):
     if "intern_id" not in tasks.columns:
         tasks = tasks.iloc[0:0].copy()
 
-    interns["intern_id"] = interns["intern_id"].astype(str)
+    interns = interns.assign(intern_id=interns["intern_id"].astype(str))
 
     allowed_ids = set(interns["intern_id"].dropna())
 
-    tasks["intern_id"] = tasks["intern_id"].astype(str)
+    tasks = tasks.assign(intern_id=tasks["intern_id"].astype(str))
 
     tasks = tasks[
         tasks["intern_id"].isin(allowed_ids)
@@ -5173,10 +5174,10 @@ def build_report_data(source, report_type, intern_id=None):
     tasks = tasks.copy()
 
     if "intern_id" in interns.columns:
-        interns["intern_id"] = interns["intern_id"].astype(str)
+        interns = interns.assign(intern_id=interns["intern_id"].astype(str))
 
     if "intern_id" in tasks.columns:
-        tasks["intern_id"] = tasks["intern_id"].astype(str)
+        tasks = tasks.assign(intern_id=tasks["intern_id"].astype(str))
 
     if report_type == "INDIVIDUAL":
         if not intern_id:

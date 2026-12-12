@@ -1,0 +1,29 @@
+{
+  "project": "NEXORA",
+  "created_at": "2026-12-11T16:26:37.124664",
+  "backup_type": "Final readiness recovery backup",
+  "production_database_integrity": "ok",
+  "backup_database_integrity": "ok",
+  "database_counts": {
+    "interns": 10,
+    "tasks": 20,
+    "demo_interns": 300,
+    "demo_tasks": 2452
+  },
+  "copied_file_sha256": {
+    "app.py": "c4da27084b8c46a1934b5233564cef54cfcf8418bc24460c7dba00eb9f1a707c",
+    "requirements.txt": "e2b4519980984b89adccbe2953f19207f89d33d932637cbb4d9722a8fd6363a6",
+    "phase510_candidates/data_import.py": "fee5863fcbc5f4497172b85087c873e022e56c2f3bd0d7f113c97bfec972a9fa",
+    "assets/styles.css": "e1ced36b96c21cd45862294bcf7ee5054e9319e536e0ed9174156452b85b0154",
+    "modules/task_management.py": "504b31e1dcbf75df4a3eb083283fc9b4e318da0dbf4c27e6e2ff7b01dc60cc73",
+    "modules/intern_explorer.py": "a0f84c630058945587241baa48f83a9225454d2d0823bee424e9b499b264abb7",
+    "modules/__pycache__/intern_explorer.cpython-313.pyc": "c2fd84a8d6ff162a134a914df2c32dba9ffe702926acc97a4dc8ee98d6963f7a",
+    "modules/__pycache__/task_management.cpython-313.pyc": "8054eb66a5b3c39003ff6e092e1bb9e0be187c0d96d280439de10adf474cee45",
+    "templates/nexora_test_tasks.csv": "17b15d17bb9f7d54d1828e6855e40959984b702628b9083becdffb6a48a7caa6",
+    "templates/nexora_test_interns.csv": "6e1652d30f223be8cee09a3ad2985fb70eb66935e9612664f6586463bc458476",
+    "templates/tasks_template.csv": "94deb82959c9d3680b069f9f0cbee70d23bad6177108f43486c9bbe5786a56ba",
+    "templates/interns_template.csv": "fde57fa22fe4dff0ec3c78851b098ad6bf477c3edf9873a3017e9900a7a7ed44"
+  },
+  "database_backup_sha256": "ed7b23c60620979c433b56402a1b024e6c04d13bc4f64c1874c3a3bcfb37d9f4",
+  "production_files_modified": false
+}
